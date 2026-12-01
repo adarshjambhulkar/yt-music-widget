@@ -1,0 +1,148 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://*.googleusercontent.com https://*.ggpht.com https://*.ytimg.com">
+  <link rel="stylesheet" href="bar.css">
+</head>
+<body>
+  <div id="bar">
+    <canvas id="barc" aria-hidden="true"></canvas>
+    <div class="ov">
+      <button type="button" id="btn-back" title="Back (Alt+Left)" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" id="btn-fwd" title="Forward (Alt+Right)" aria-label="Forward"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <span class="sp"></span>
+      <button type="button" id="btn-mini" title="Mini player" aria-label="Mini player"><svg id="ico-mini" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 14h18"/></svg></button>
+      <button type="button" id="gear" class="opt" title="Settings (Esc to close)" aria-label="Settings" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      <span class="sep"></span>
+      <button type="button" id="btn-min" title="Minimize" aria-label="Minimize"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button type="button" id="btn-close" class="close" title="Close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+
+  <main id="mini" hidden aria-label="Now playing">
+    <canvas id="wavebg" class="wavebg" aria-hidden="true"></canvas>
+    <div class="np" id="np">
+      <div class="art" id="np-art" aria-hidden="true"><img id="np-img" alt="" hidden></div>
+      <div class="meta"><div class="ttl" id="np-ttl"><span id="np-title"></span></div><div class="by" id="np-artist"></div></div>
+      <div class="ctrl">
+        <button type="button" id="b-prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path class="fill" d="M6 6h2v12H6zM20 6v12L9.5 12z"/></svg></button>
+        <button type="button" id="b-pp" class="pp" aria-label="Play"><svg id="pp-ico" viewBox="0 0 24 24"></svg></button>
+        <button type="button" id="b-next" aria-label="Next"><svg viewBox="0 0 24 24"><path class="fill" d="M16 6h2v12h-2zM4 6l10.5 6L4 18z"/></svg></button>
+      </div>
+      <div class="prog">
+        <span class="t" id="np-t1">0:00</span>
+        <div class="seek" id="seek" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="seek-fill"></div><div class="knob" id="seek-knob"></div></div>
+        <span class="t r" id="np-t2">0:00</span>
+      </div>
+    </div>
+  </main>
+
+  <main id="settings" hidden>
+    <div class="tabs" role="tablist" aria-label="Settings sections">
+      <button type="button" class="tab" role="tab" id="t-viz" data-tab="viz" aria-controls="p-viz" aria-selected="true">Visualizer</button>
+      <button type="button" class="tab" role="tab" id="t-col" data-tab="col" aria-controls="p-col" aria-selected="false" tabindex="-1">Colors</button>
+      <button type="button" class="tab" role="tab" id="t-win" data-tab="win" aria-controls="p-win" aria-selected="false" tabindex="-1">Window</button>
+    </div>
+
+    <!-- Visualizer -->
+    <div class="pg" id="p-viz" role="tabpanel" aria-labelledby="t-viz">
+      <div class="grp">
+        <div class="ghead">
+          <h3>Wave style</h3>
+          <div class="seg" id="dir" role="radiogroup" aria-label="Direction">
+            <button type="button" role="radio" aria-checked="true" data-dir="normal">Normal</button>
+            <button type="button" role="radio" aria-checked="false" data-dir="inverted">Inverted</button>
+          </div>
+        </div>
+        <div class="filters" id="filters" role="radiogroup" aria-label="Filter wave styles"></div>
+        <div class="tiles" id="tiles" role="radiogroup" aria-label="Wave style"></div>
+        <p class="cap" id="dircap"></p>
+      </div>
+      <div class="grp">
+        <h3>Bar</h3>
+        <div class="list">
+          <div class="li"><div class="tx"><b>Fade under buttons</b><small>Keeps the bar buttons easy to read</small></div><button type="button" class="sw" id="sw-fade" role="switch" aria-checked="true" aria-label="Fade wave under buttons"></button></div>
+          <div class="li"><div class="tx"><b>Fade at the ends</b><small>Softens the wave to nothing at the left and right edges</small></div><button type="button" class="sw" id="sw-edge" role="switch" aria-checked="false" aria-label="Fade wave at the ends"></button></div>
+          <div class="li col" id="edge-row" hidden><div class="tx"><b>Fade length</b></div><div class="rng"><input type="range" id="edge-len" min="8" max="140" step="2" value="40" aria-label="Fade length in pixels"><output id="edge-out" for="edge-len">40 px</output></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Colors -->
+    <div class="pg" id="p-col" role="tabpanel" aria-labelledby="t-col" hidden>
+      <div class="grp">
+        <h3>Presets</h3>
+        <div class="presets" id="presets" role="radiogroup" aria-label="Color presets"></div>
+      </div>
+      <div class="grp">
+        <div class="ghead"><h3>Your colors</h3><button type="button" class="btn" id="reset-colors">Reset to Ember</button></div>
+        <div class="strip" id="strip"></div>
+        <div class="list">
+          <div class="cl"><input type="color" id="c0" aria-label="Start color"><div class="tx"><b>Start</b><small>Left end of the gradient</small></div><input class="hex" id="h0" type="text" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Start color hex value"></div>
+          <div class="cl"><input type="color" id="c1" aria-label="End color"><div class="tx"><b>End</b><small>Right end of the gradient</small></div><input class="hex" id="h1" type="text" maxlength="7" spellcheck="false" autocomplete="off" aria-label="End color hex value"></div>
+          <div class="cl"><input type="color" id="c2" aria-label="Accent color"><div class="tx"><b>Accent</b><small>Peak dots and highlights</small></div><input class="hex" id="h2" type="text" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Accent color hex value"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Window -->
+    <div class="pg" id="p-win" role="tabpanel" aria-labelledby="t-win" hidden>
+      <div class="grp">
+        <h3>Window</h3>
+        <div class="list">
+          <div class="li"><div class="tx"><b>Always on top</b><small>Keep the card above other windows</small></div><button type="button" class="sw" id="sw-pin" role="switch" aria-checked="true" aria-label="Always on top"></button></div>
+        </div>
+      </div>
+      <div class="grp">
+        <h3>Mini player</h3>
+        <div class="opts" id="mini-opts" role="radiogroup" aria-label="Mini player layout">
+          <button type="button" class="opt2" role="radio" aria-checked="true" data-mini="card">
+            <div class="thumb"><span class="a"></span><span class="l1"></span><span class="l2"></span><span class="c n"></span><span class="c p"></span><span class="c"></span><span class="pb"></span></div>
+            <b>With album art<i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></b>
+            <small>Cover, title, progress</small>
+          </button>
+          <button type="button" class="opt2" role="radio" aria-checked="false" data-mini="slim">
+            <div class="thumb slim"><span class="l1"></span><span class="l2"></span><span class="c n"></span><span class="c p"></span><span class="c"></span><span class="pb"></span></div>
+            <b>Slim<i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></b>
+            <small>Title and controls only</small>
+          </button>
+        </div>
+        <div class="list">
+          <div class="li"><div class="tx"><b>Wave</b><small>Where the wave shows in the mini player</small></div>
+            <div class="seg" id="mini-wave" role="radiogroup" aria-label="Wave in mini player">
+              <button type="button" role="radio" aria-checked="false" data-wave="bar">Top bar</button>
+              <button type="button" role="radio" aria-checked="true" data-wave="bg">Whole view</button>
+            </div>
+          </div>
+          <div class="li col" id="str-row"><div class="strhead"><div class="tx"><b>Strength</b><small id="str-hint">How strong the wave is behind the player</small></div><output id="str-out" for="mini-str">45%</output></div><div class="rng"><input type="range" id="mini-str" min="15" max="100" step="5" value="45" aria-label="Wave strength in the mini player"></div></div>
+        </div>
+        <p class="cap">Switch with the button next to the gear. Settings, back and forward are only in the full view.</p>
+      </div>
+      <div class="grp">
+        <h3>Shortcuts</h3>
+        <div class="list">
+          <div class="li"><b>Back</b><kbd>Alt + ←</kbd></div>
+          <div class="li"><b>Forward</b><kbd>Alt + →</kbd></div>
+          <div class="li"><b>Close settings</b><kbd>Esc</kbd></div>
+        </div>
+      </div>
+      <div class="grp">
+        <h3>About</h3>
+        <div class="list">
+          <div class="li"><b>YT Music Widget</b><span class="val" id="about-ver">Version</span></div>
+          <div class="li col" id="reset-row">
+            <div class="tx"><b>Reset all settings</b><small>Puts every option back to its default. Your YouTube Music sign-in is not affected.</small></div>
+            <div class="actions" id="reset-act"></div>
+          </div>
+        </div>
+        <p class="foot">Changes save automatically.</p>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </main>
+
+  <script src="viz.js"></script>
+  <script src="bar.js"></script>
+</body>
+</html>

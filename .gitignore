@@ -1,0 +1,23 @@
+# dependencies and build output
+node_modules/
+dist/
+
+# local debugging captures and logs
+levels.json
+*.log
+npm-debug.log*
+
+# never commit secrets or machine-specific files
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+settings.json
+.claude/
+.vscode/
+.DS_Store
+Thumbs.db

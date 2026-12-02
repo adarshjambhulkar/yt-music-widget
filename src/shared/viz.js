@@ -1,5 +1,5 @@
 // Visualizer: color presets, the wave styles, and the audio smoothing engine.
-// Loaded as a plain script in bar.html (window.YtmViz) and with require() in tests.
+// Shared by the renderer (a plain script in renderer/index.html, as window.YtmViz), the main process (settings.js reads the preset list) and the tests (require).
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.YtmViz = factory();

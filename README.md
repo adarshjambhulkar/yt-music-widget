@@ -17,6 +17,28 @@ It opens `music.youtube.com` in its mobile view inside a frameless Electron wind
 
 Shortcuts: `Alt+Left` back, `Alt+Right` forward, `Esc` closes settings, `Ctrl+Alt+Q` quits.
 
+## Project structure
+
+```
+src/
+  main/        Electron main process: window, settings store, now-playing relay and controls
+    main.js
+    settings.js
+    nowplaying.js
+  preload/     bridges between the main process and the pages
+    bar-preload.js     API for the top bar and settings page
+    site-preload.js    runs inside music.youtube.com (audio levels, now playing, media keys)
+  renderer/    the window's own page: top bar, settings, mini player
+    index.html
+    styles.css
+    renderer.js
+  shared/
+    viz.js     wave styles, color presets and the audio engine (used by the renderer and the main process)
+assets/icons/  app icon and taskbar button icons
+tools/         scripts that generate the icons
+tests/         unit tests (node --test)
+```
+
 ## Run from source
 
 Requires Node.js 18 or newer.

@@ -34,11 +34,11 @@ function decode(buffer, size) {
 }
 
 test('app PNG is a valid 512px RGBA image with transparent corners', () => {
-  decode(fs.readFileSync(path.join(__dirname, '..', 'icons', 'app.png')), 512);
+  decode(fs.readFileSync(path.join(__dirname, '..', 'assets', 'icons', 'app.png')), 512);
 });
 
 test('ICO contains six valid PNG entries and five distinct bars at 16px', () => {
-  const ico = fs.readFileSync(path.join(__dirname, '..', 'icons', 'app.ico'));
+  const ico = fs.readFileSync(path.join(__dirname, '..', 'assets', 'icons', 'app.ico'));
   assert.equal(ico.readUInt16LE(0), 0);
   assert.equal(ico.readUInt16LE(2), 1);
   assert.equal(ico.readUInt16LE(4), 6);

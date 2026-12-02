@@ -40,7 +40,7 @@ for (const ev of ['play', 'playing', 'pause', 'ended', 'emptied']) {
   document.addEventListener(ev, report, true);
 }
 
-const BANDS = 32; // frequency bands sent to the bar (keep in sync with viz.js and main.js)
+const BANDS = 32; // frequency bands sent to the bar (keep in sync with shared/viz.js and main/main.js)
 
 // Only JSON strings cross from the page's main world into this isolated preload.
 window.addEventListener('ytm-audio-levels', (event) => {

@@ -1,9 +1,12 @@
 // SPIKE (throwaway): YT Music mobile view as small always-on-top card.
 //
-// Layout: the window's own page is the top bar (bar.html, so native drag works).
+// Layout: the window's own page is the top bar (src/renderer/index.html, so native drag works).
 // The YT Music site lives in a child WebContentsView placed *below* the bar,
 // so the bar can never overlap the site.
 const path = require('path');
+
+const SRC = path.join(__dirname, '..');                     // src/
+const ASSETS = path.join(__dirname, '..', '..', 'assets'); // assets/ (icons)
 const settingsLib = require('./settings');
 const nowPlaying = require('./nowplaying');
 const { app, BrowserWindow, WebContentsView, globalShortcut, session, ipcMain, nativeImage } = require('electron');
@@ -26,7 +29,7 @@ const PAGE_CSS = `
   }
 `;
 
-const BANDS = 32; // audio bands sent from the site view to the bar (keep in sync with viz.js)
+const BANDS = 32; // audio bands sent from the site view to the bar (keep in sync with shared/viz.js)
 
 let win;
 let page; // WebContentsView holding music.youtube.com
@@ -49,23 +52,23 @@ function createWindow() {
     fullscreenable: false,
     maximizable: false,
     skipTaskbar: false,
-    icon: path.join(__dirname, 'icons', 'app.ico'),
+    icon: path.join(ASSETS, 'icons', 'app.ico'),
     backgroundColor: '#0a0a0a',
     webPreferences: {
       contextIsolation: true,
       sandbox: true,
-      preload: path.join(__dirname, 'preload.js'),
+      preload: path.join(SRC, 'preload', 'bar-preload.js'),
     },
   });
   win.setAlwaysOnTop(store.get().pin, 'screen-saver');
-  win.loadFile(path.join(__dirname, 'bar.html'));
+  win.loadFile(path.join(SRC, 'renderer', 'index.html'));
 
   page = new WebContentsView({
     webPreferences: {
       contextIsolation: true,
       sandbox: true,
       backgroundThrottling: false, // keep audio/timers running when hidden
-      preload: path.join(__dirname, 'page-preload.js'),
+      preload: path.join(SRC, 'preload', 'site-preload.js'),
     },
   });
   win.contentView.addChildView(page);
@@ -122,7 +125,7 @@ function createWindow() {
 }
 
 // ---- Taskbar hover buttons: previous / play-pause / next -------------------
-const icon = (name) => nativeImage.createFromPath(path.join(__dirname, 'icons', `${name}.png`));
+const icon = (name) => nativeImage.createFromPath(path.join(ASSETS, 'icons', `${name}.png`));
 
 // Control scripts (previous / next / play-pause / seek) live in nowplaying.js.
 const CONTROL_JS = nowPlaying.CONTROL_JS;
@@ -161,7 +164,7 @@ function setupThumbButtons(wc) {
   });
 }
 
-// Bridge for the bar page (see preload.js). Only the window's own page may use it.
+// Bridge for the bar page (see preload/bar-preload.js). Only the window's own page may use it.
 const fromBar = (e) => win && !win.isDestroyed() && e.sender === win.webContents;
 
 // ---- Now playing: relay the site view's report to the bar, and run the bar's controls ------------

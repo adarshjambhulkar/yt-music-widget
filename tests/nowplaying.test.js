@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const { test } = require('node:test');
-const NP = require('../nowplaying.js');
+const NP = require('../src/main/nowplaying.js');
 
 test('album art is accepted only from YouTube and Google image servers over https', () => {
   for (const ok of [

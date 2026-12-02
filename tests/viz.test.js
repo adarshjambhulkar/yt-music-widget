@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const Viz = require('../viz.js');
+const Viz = require('../src/shared/viz.js');
 
 // A canvas 2D context that records calls and never throws.
 function recorder() {

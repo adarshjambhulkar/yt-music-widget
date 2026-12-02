@@ -8,7 +8,7 @@
   "homepage": "https://github.com/adarshjambhulkar/yt-music-widget#readme",
   "repository": { "type": "git", "url": "git+https://github.com/adarshjambhulkar/yt-music-widget.git" },
   "bugs": { "url": "https://github.com/adarshjambhulkar/yt-music-widget/issues" },
-  "main": "main.js",
+  "main": "src/main/main.js",
   "scripts": {
     "start": "electron .",
     "test": "node --test tests/*.test.js",
@@ -24,20 +24,12 @@
     "productName": "YT Music Widget",
     "directories": { "output": "dist" },
     "files": [
-      "main.js",
-      "preload.js",
-      "page-preload.js",
-      "settings.js",
-      "nowplaying.js",
-      "viz.js",
-      "bar.html",
-      "bar.css",
-      "bar.js",
-      "icons/**/*",
+      "src/**/*",
+      "assets/icons/**/*",
       "package.json"
     ],
     "win": {
-      "icon": "icons/app.ico",
+      "icon": "assets/icons/app.ico",
       "target": [
         { "target": "nsis", "arch": ["x64"] },
         { "target": "portable", "arch": ["x64"] }

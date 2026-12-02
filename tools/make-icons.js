@@ -1,4 +1,4 @@
-// Generates icons/{prev,play,pause,next}.png (32x32, white on transparent) for the
+// Generates assets/icons/{prev,play,pause,next}.png (32x32, white on transparent) for the
 // taskbar thumbnail buttons. Run once: node tools/make-icons.js
 const fs = require('fs');
 const path = require('path');
@@ -64,9 +64,9 @@ function png(px) {
   ]);
 }
 
-const out = path.join(__dirname, '..', 'icons');
+const out = path.join(__dirname, '..', 'assets', 'icons');
 fs.mkdirSync(out, { recursive: true });
 for (const [name, fn] of Object.entries(SHAPES)) {
   fs.writeFileSync(path.join(out, `${name}.png`), png(render(fn)));
-  console.log('wrote', `icons/${name}.png`);
+  console.log('wrote', `assets/icons/${name}.png`);
 }

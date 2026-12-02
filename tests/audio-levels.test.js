@@ -60,7 +60,7 @@ function site(options = {}) {
     setInterval: (callback, delay) => { const id = {}; timers.set(id, { callback, delay }); return id; },
     clearInterval: (id) => timers.delete(id),
   });
-  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'page-preload.js'), 'utf8'),
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'src', 'preload', 'site-preload.js'), 'utf8'),
     vm.createContext({
       window, document,
       require: () => ({
@@ -162,7 +162,7 @@ test('main process filters senders and malformed bands, and resets once on pause
     },
   };
   const sandbox = vm.createContext({
-    fakeSite, fakeWindow, __dirname: path.join(__dirname, '..'),
+    fakeSite, fakeWindow, __dirname: path.join(__dirname, '..', 'src', 'main'),
     console: { log() {} },
     require: (name) => name === 'path' ? path : {
       ipcMain, nativeImage: { createFromPath() {} },
@@ -172,7 +172,7 @@ test('main process filters senders and malformed bands, and resets once on pause
       },
     },
   });
-  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'main.js'), 'utf8'), sandbox);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'src', 'main', 'main.js'), 'utf8'), sandbox);
   vm.runInContext('win = fakeWindow; setupThumbButtons(fakeSite);', sandbox);
   const levels = Array(32).fill(0.5);
   ipcMain.emit('audio-levels', { sender: fakeSite }, levels);
@@ -195,7 +195,7 @@ test('main process filters senders and malformed bands, and resets once on pause
 test('bar preload passes only the levels array and supports unsubscribing', () => {
   const ipcRenderer = new EventEmitter();
   let api;
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'preload.js'), 'utf8'), {
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'src', 'preload', 'bar-preload.js'), 'utf8'), {
     require: () => ({ ipcRenderer, contextBridge: { exposeInMainWorld: (_name, value) => { api = value; } } }),
   });
   const calls = [];

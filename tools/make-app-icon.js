@@ -100,8 +100,8 @@ for (let i = 0; i < SIZES.length; i++) {
   directory.writeUInt32LE(offset, entry + 12);
   offset += images[i].length;
 }
-const out = path.join(__dirname, '..', 'icons');
+const out = path.join(__dirname, '..', 'assets', 'icons');
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'app.png'), png(512));
 fs.writeFileSync(path.join(out, 'app.ico'), Buffer.concat([directory, ...images]));
-console.log('wrote icons/app.png (512px) and icons/app.ico (16, 32, 48, 64, 128, 256px)');
+console.log('wrote assets/icons/app.png (512px) and assets/icons/app.ico (16, 32, 48, 64, 128, 256px)');

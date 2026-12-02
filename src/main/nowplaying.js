@@ -32,7 +32,7 @@ function sanitize(info) {
 }
 
 // Scripts run inside the site view. They prefer the site's own media-key handlers (captured in
-// page-preload.js), with a DOM fallback.
+// preload/site-preload.js), with a DOM fallback.
 const CONTROL_JS = {
   prev: `(() => {
     const h = window.__ytmHandlers || {};

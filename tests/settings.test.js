@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const { DEFAULTS, PALETTES, sanitize, createStore } = require('../settings.js');
-const Viz = require('../viz.js');
+const { DEFAULTS, PALETTES, sanitize, createStore } = require('../src/main/settings.js');
+const Viz = require('../src/shared/viz.js');
 
 test('sanitize returns defaults for junk input', () => {
   for (const junk of [undefined, null, 5, 'x', [], { wave: 'Z', c: 'no', pin: 'yes', edgeLen: 'wide' }]) {

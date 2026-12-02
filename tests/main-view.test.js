@@ -4,8 +4,8 @@ const path = require('node:path');
 const vm = require('node:vm');
 const { EventEmitter } = require('node:events');
 const { test } = require('node:test');
-const realNowPlaying = require('../nowplaying.js');
-const realSettings = require('../settings.js');
+const realNowPlaying = require('../src/main/nowplaying.js');
+const realSettings = require('../src/main/settings.js');
 
 // Loads main.js in a sandbox with fake Electron pieces, then wires the fakes in.
 function load(layout = 'card') {
@@ -37,7 +37,7 @@ function load(layout = 'card') {
   };
 
   const sandbox = vm.createContext({
-    __dirname: path.join(__dirname, '..'), console: { log() {} },
+    __dirname: path.join(__dirname, '..', 'src', 'main'), console: { log() {} },
     fakeWin: win, fakePage: page, fakeSite: site, fakeStore: store,
     require: (name) => {
       if (name === 'path') return path;
@@ -52,7 +52,7 @@ function load(layout = 'card') {
       };
     },
   });
-  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'main.js'), 'utf8'), sandbox);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'src', 'main', 'main.js'), 'utf8'), sandbox);
   vm.runInContext('win = fakeWin; page = fakePage; store = fakeStore; setupNowPlaying(fakeSite);', sandbox);
   return { ipcMain, handlers, win, bounds, barSent, barContents, pageVisible, site, siteScripts, settings };
 }
@@ -181,7 +181,7 @@ test('controls: unknown actions, bad seek values and other senders run nothing',
 });
 
 test('the window opens as a 370 by 565 card', () => {
-  const src = fs.readFileSync(path.join(__dirname, '..', 'main.js'), 'utf8');
+  const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'main', 'main.js'), 'utf8');
   assert.match(src, /const CARD = { width: 370, height: 565 }/);
 });
 

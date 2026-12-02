@@ -1,8 +1,8 @@
 // Persistent widget settings: validation + a debounced JSON store. Main process only.
 const fs = require('node:fs');
-const Viz = require('./viz'); // color presets (the same list the bar page shows)
+const Viz = require('../shared/viz'); // color presets (the same list the bar page shows)
 
-// Valid wave style ids (keep in sync with viz.js). A saved id that no longer exists falls back to 'A'.
+// Valid wave style ids (keep in sync with shared/viz.js). A saved id that no longer exists falls back to 'A'.
 const WAVES = ['A', 'C', 'D', 'E', 'F', 'G', 'I', 'J', 'T', 'M', 'O', 'P', 'Q', 'R', 'S', 'U'];
 const PALETTES = [...Viz.PRESETS.map((p) => p.id), 'custom'];
 const DEFAULTS = Object.freeze({

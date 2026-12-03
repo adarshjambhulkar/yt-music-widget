@@ -1,0 +1,54 @@
+name: Release
+
+# Pushing a version tag (v1.0.0, v1.1.0, ...) builds the Windows installer and publishes a GitHub Release
+# with that installer attached. Only the installer is uploaded, not the portable build.
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: The tag must match the version in package.json
+        shell: bash
+        run: |
+          pkg="v$(node -p "require('./package.json').version")"
+          if [ "$pkg" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package.json version $pkg"
+            exit 1
+          fi
+
+      - run: npm ci
+
+      - run: npm test
+
+      - name: Build the installer
+        run: npx electron-builder --win nsis --publish never
+
+      - name: Release notes from CHANGELOG.md
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '$0 ~ "^## v" v " " { f = 1; next } /^## / { f = 0 } f' CHANGELOG.md > RELEASE_NOTES.md
+          test -s RELEASE_NOTES.md || { echo "No CHANGELOG.md section for v$version"; exit 1; }
+
+      - name: Publish the release with the installer
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" "dist/YT Music Widget Setup $version.exe" \
+            --verify-tag --title "$GITHUB_REF_NAME" --notes-file RELEASE_NOTES.md

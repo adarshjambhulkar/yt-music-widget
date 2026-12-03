@@ -73,6 +73,8 @@ The builds are not code signed, so Windows SmartScreen may warn the first time y
 
 The version number comes from `version` in `package.json`; releases are tagged `vX.Y.Z`.
 
+Publishing is automatic: pushing a tag such as `v1.0.0` runs `.github/workflows/release.yml`, which tests the code, builds the Windows installer and creates the GitHub Release with the installer attached and the notes from `CHANGELOG.md`. Only the installer is published, not the portable build.
+
 ## License
 
 Released under the [MIT License](LICENSE).
